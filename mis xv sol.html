@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis XV - Andrea Marisol</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .fondo-fijo {
+      position: fixed;
+      inset: 0;
+      background-image: url("https://i.postimg.cc/7Lg99gqh/images.jpg");
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: cover;
+      filter: brightness(1.18);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .tarjeta {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      text-align: center;
+    }
+    .subtitulo {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #6b21a8;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 8px 0;
+      color: #111827;
+      line-height: 1.2;
+    }
+    .fecha {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #374151;
+      background: rgba(243, 232, 255, 0.88);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .contador-box {
+      margin-bottom: 16px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .btn-album {
+      display: inline-block;
+      width: 100%;
+      background: rgba(250, 245, 255, 0.9);
+      color: #6b21a8;
+      border: 2px solid #d8b4fe;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 12px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .btn-album:active {
+      transform: scale(0.99);
+    }
+    .album-panel {
+      display: none;
+      background: rgba(250, 245, 255, 0.9);
+      border: 1px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .album-panel.abierto {
+      display: block;
+    }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .galeria img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      background: #ffffff;
+    }
+    .video-box {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .video-titulo {
+      margin: 0 0 8px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #6b21a8;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #000000;
+    }
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .btn-yt-directo {
+      display: inline-block;
+      margin-top: 10px;
+      background: #f3e8ff;
+      color: #6b21a8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #d8b4fe;
+    }
+    .seccion-titulo {
+      font-size: 1.15rem;
+      color: #6b21a8;
+      margin: 20px 0 12px 0;
+      border-bottom: 2px solid rgba(243, 232, 255, 0.9);
+      padding-bottom: 6px;
+      font-weight: 700;
+    }
+    .ubicacion-card {
+      background: rgba(250, 245, 255, 0.86);
+      border: 1px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .ubicacion-card p {
+      margin: 4px 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .btn-maps {
+      display: inline-block;
+      margin-top: 10px;
+      background: #7e22ce;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(126, 34, 206, 0.3);
+    }
+    .btn-maps:active {
+      transform: scale(0.98);
+    }
+    .destacado {
+      background: rgba(254, 252, 232, 0.88);
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.93rem;
+      color: #713f12;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .itinerario {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      padding: 4px 0;
+    }
+    .itinerario li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+      font-size: 0.95rem;
+    }
+    .itinerario li:last-child {
+      border-bottom: none;
+    }
+    .hora {
+      min-width: 92px;
+      font-weight: 700;
+      color: #7e22ce;
+      background: rgba(243, 232, 255, 0.95);
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .actividad {
+      color: #111827;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="fondo-fijo"></div>
+
+  <div class="tarjeta">
+    <p class="subtitulo">Mis XV Años</p>
+    <h1>Andrea Marisol<br>Miraflores Rodríguez</h1>
+    <div class="fecha">Sábado 27 de Febrero de 2027</div>
+
+    <div class="contador-box">
+      <script>(function(d, s, id) { var js, pjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = "//www.tickcounter.com/static/js/loader.js"; pjs.parentNode.insertBefore(js, pjs); }(document, "script", "tickcounter-sdk"));</script><a data-type="countdown" data-id="12454163" class="tickcounter" style="display:block; left:0; width:100%; height:0; position:relative; padding-bottom:25%; margin:0 auto;" title="VX" href="//www.tickcounter.com/">VX</a>
+    </div>
+
+    <button type="button" class="btn-album" id="btnAlbum" onclick="toggleAlbum()">
+      📷 Mi álbum de fotos
+    </button>
+
+    <div class="album-panel" id="albumPanel">
+      <div class="galeria">
+        <img src="https://i.postimg.cc/ygHqqKpT/IMG-20261119-WA0006.jpg" alt="Foto 1 de Andrea Marisol">
+        <img src="https://i.postimg.cc/R6BrrmpX/IMG-20261119-WA0007.jpg" alt="Foto 2 de Andrea Marisol">
+        <img src="https://i.postimg.cc/DWsVY06x/IMG-20261119-WA0009.jpg" alt="Foto 3 de Andrea Marisol">
+        <img src="https://i.postimg.cc/N9chhtC6/IMG-20261119-WA0010.jpg" alt="Foto 4 de Andrea Marisol">
+        <img src="https://i.postimg.cc/0MsggvXf/IMG-20261119-WA0011.jpg" alt="Foto 5 de Andrea Marisol">
+        <img src="https://i.postimg.cc/ns78wr2v/IMG-20261119-WA0012.jpg" alt="Foto 6 de Andrea Marisol">
+        <img src="https://i.postimg.cc/Wh6hxpWV/IMG-20261119-WA0008-2.jpg" alt="Foto 7 de Andrea Marisol">
+      </div>
+
+      <div class="video-box">
+        <p class="video-titulo">🎵 Música del álbum — Se Busca</p>
+        <div class="video-frame">
+          <iframe
+            id="ytPlayer"
+            data-src="https://www.youtube.com/embed/cmm7E6Jq_kk?rel=0"
+            title="Se Busca - YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="btn-yt-directo" href="https://music.youtube.com/watch?v=cmm7E6Jq_kk&si=nlM5PFgFuiRd0Bxd&drli=1" target="_blank" rel="noopener">
+          ▶ Escuchar en YouTube Music
+        </a>
+      </div>
+    </div>
+
+    <div class="ubicacion-card">
+      <p><strong>Punto de reunión y salida: 12:30 PM</strong></p>
+      <p>Calle Francisco Sarabia No. 114, Xonacatlán Centro</p>
+      <a class="btn-maps" href="https://maps.app.goo.gl/LSJLAJKGXPrPEiJ66?g_st=ac" target="_blank" rel="noopener">
+        📍 Ver salida en Google Maps
+      </a>
+    </div>
+
+    <div class="ubicacion-card">
+      <p><strong>🎉 Lugar del evento</strong></p>
+      <p>Col. Emiliano Zapata Poniente 5, Xonacatlán</p>
+      <a class="btn-maps" href="https://maps.app.goo.gl/LesHGMtKfWm7FYRHA" target="_blank" rel="noopener">
+        📍 Ver lugar del evento en Google Maps
+      </a>
+    </div>
+
+    <div class="destacado">
+      🎁 <strong>¡Habrá regalos y muchas sorpresas para los invitados!</strong><br>
+      🎺 Recorrido con la <strong>Banda Vanidosa</strong>
+    </div>
+
+    <h2 class="seccion-titulo">Itinerario</h2>
+    <ul class="itinerario">
+      <li>
+        <span class="hora">12:30 PM</span>
+        <span class="actividad">Salida y recorrido con Banda Vanidosa</span>
+      </li>
+      <li>
+        <span class="hora">3:00 - 5:00 PM</span>
+        <span class="actividad">Comida</span>
+      </li>
+      <li>
+        <span class="hora">5:00 - 6:00 PM</span>
+        <span class="actividad">1ª Batucada</span>
+      </li>
+      <li>
+        <span class="hora">6:00 - 7:00 PM</span>
+        <span class="actividad">Coronación y último juguete</span>
+      </li>
+      <li>
+        <span class="hora">8:00 - 9:00 PM</span>
+        <span class="actividad">Pastel y 2ª Batucada</span>
+      </li>
+      <li>
+        <span class="hora">9:00 PM</span>
+        <span class="actividad">Sonido</span>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleAlbum() {
+      const panel = document.getElementById("albumPanel");
+      const boton = document.getElementById("btnAlbum");
+      const iframe = document.getElementById("ytPlayer");
+      const estaAbierto = panel.classList.toggle("abierto");
+
+      boton.innerText = estaAbierto ? "✕ Ocultar álbum de fotos" : "📷 Mi álbum de fotos";
+
+      if (estaAbierto && iframe && !iframe.src) {
+        iframe.src = iframe.getAttribute("data-src");
+      }
+    }
+  </script>
+</body>
+</html>
